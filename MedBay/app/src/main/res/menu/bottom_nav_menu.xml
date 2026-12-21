@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_pharmacies"
+        android:icon="@drawable/ic_pharmacy"
+        android:title="@string/nav_pharmacies" />
+    <item
+        android:id="@+id/nav_medicine_times"
+        android:icon="@drawable/ic_schedule"
+        android:title="@string/nav_medicine_times" />
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/nav_total_medicines"
+        android:icon="@drawable/ic_medication"
+        android:title="@string/nav_total_medicines" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile" />
+</menu>

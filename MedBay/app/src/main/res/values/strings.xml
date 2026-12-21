@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">MedBay</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_pharmacies">Pharmacies</string>
+    <string name="nav_medicine_times">Schedule</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_total_medicines">Medicines</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Dashboard -->
+    <string name="greeting_morning">Good Morning</string>
+    <string name="greeting_afternoon">Good Afternoon</string>
+    <string name="greeting_evening">Good Evening</string>
+    <string name="dashboard_subtitle">Take care of your health today.</string>
+
+    <string name="next_dose_title">Next Dose</string>
+    <string name="next_dose_empty_title">No upcoming doses scheduled</string>
+    <string name="next_dose_empty_subtitle">Add your medicine schedule to see your next dose here.</string>
+
+    <string name="low_stock_title">Low Stock</string>
+    <string name="low_stock_empty_value">0</string>
+    <string name="low_stock_empty_subtitle">View all medicines</string>
+
+    <string name="monthly_cost_title">Monthly Cost</string>
+    <string name="monthly_cost_empty_value">--</string>
+    <string name="monthly_cost_empty_subtitle">No cost data yet</string>
+
+    <string name="quick_actions_title">Quick Actions</string>
+    <string name="action_medicine_times">Medicine Times</string>
+    <string name="action_medicine_times_sub">Daily schedule</string>
+    <string name="action_total_medicines">Total Medicines</string>
+    <string name="action_total_medicines_sub">Inventory &amp; stock</string>
+    <string name="action_add_medicine">Add New Medicine</string>
+    <string name="action_add_medicine_sub">Register item</string>
+    <string name="action_pharmacies_near_you">Pharmacies Near You</string>
+    <string name="action_pharmacies_near_you_sub">Find on map</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">Profile &amp; Settings</string>
+    <string name="profile_app_tagline">Your personal medication companion</string>
+    <string name="profile_default_name">MedBay User</string>
+    <string name="profile_section_user">Personal Info</string>
+    <string name="profile_name_hint">Your Name</string>
+    <string name="profile_save_changes">Save Changes</string>
+    <string name="profile_saved_message">Profile updated successfully</string>
+    <string name="profile_name_empty_error">Please enter your name</string>
+
+    <string name="settings_section_notifications">Notification Settings</string>
+    <string name="setting_medicine_reminders_title">Medicine Time Reminders</string>
+    <string name="setting_medicine_reminders_sub">Get notified when it is time to take your dose</string>
+    <string name="setting_low_stock_reminders_title">Low Stock Reminders</string>
+    <string name="setting_low_stock_reminders_sub">Get alerted when a medicine is running low</string>
+
+    <!-- Integration Placeholders -->
+    <string name="integration_placeholder_title">Coming Soon</string>
+    <string name="integration_medicine_times_msg">Medicine Times screen will be connected here (Malk).</string>
+    <string name="integration_total_medicines_msg">Total Medicines screen will be connected here (Fatma).</string>
+    <string name="integration_add_medicine_msg">Add New Medicine screen will be connected here (Fatma).</string>
+    <string name="integration_pharmacies_msg">Pharmacies Near You map screen will be connected here (Pa7r).</string>
+    <string name="ok">OK</string>
+</resources>
