@@ -57,6 +57,25 @@
     <string name="integration_medicine_times_msg">Medicine Times screen will be connected here (Malk).</string>
     <string name="integration_total_medicines_msg">Total Medicines screen will be connected here (Fatma).</string>
     <string name="integration_add_medicine_msg">Add New Medicine screen will be connected here (Fatma).</string>
-    <string name="integration_pharmacies_msg">Pharmacies Near You map screen will be connected here (Pa7r).</string>
     <string name="ok">OK</string>
+
+    <!-- Pharmacies Near You -->
+    <string name="pharmacies_subtitle">Find nearby pharmacies on Google Maps</string>
+    <string name="pharmacies_panel_title">Nearby Pharmacies</string>
+    <string name="pharmacies_search_near_me">Near Me</string>
+    <string name="pharmacies_status_ready">Tap Near Me to find pharmacies near your location.</string>
+    <string name="pharmacies_status_locating">Getting your location…</string>
+    <string name="pharmacies_status_searching">Searching for pharmacies nearby…</string>
+    <string name="pharmacies_status_results">%1$d pharmacies found within %2$d km</string>
+    <string name="pharmacies_status_empty">No pharmacies found within 3 km. Tap Near Me to search again.</string>
+    <string name="pharmacies_status_location_off">Location is turned off. Enable location services and tap Near Me.</string>
+    <string name="pharmacies_status_location_unavailable">Unable to get your location. Enable location services and tap Near Me.</string>
+    <string name="pharmacies_status_permission_denied">Location permission is required to find pharmacies near you.</string>
+    <string name="pharmacies_status_missing_key">Google Maps API key is missing. Add MAPS_API_KEY to MedBay/local.properties and rebuild.</string>
+    <string name="pharmacies_status_search_failed">Could not load nearby pharmacies. Check your internet connection and that Maps SDK for Android and Places API (New) are enabled for your key.</string>
+    <string name="pharmacies_your_location">Your location</string>
+    <string name="pharmacies_unknown">Pharmacy</string>
+    <string name="pharmacies_no_address">Address unavailable</string>
+    <string name="pharmacies_distance_meters">%1$d m away</string>
+    <string name="pharmacies_distance_km">%1$.1f km away</string>
 </resources>

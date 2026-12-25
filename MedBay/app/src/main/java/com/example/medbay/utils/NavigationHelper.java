@@ -10,10 +10,10 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.medbay.R;
 import com.example.medbay.activities.AddMedicineActivity;
 import com.example.medbay.activities.DashboardActivity;
+import com.example.medbay.activities.PharmaciesActivity;
 import com.example.medbay.activities.ProfileActivity;
 import com.example.medbay.activities.TotalMedicinesActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.example.medbay.activities.MedicineTimesActivity;
 
 /**
@@ -122,20 +122,11 @@ public final class NavigationHelper {
     }
 
     /**
-     * Integration point for Person 4: Pharmacies Near You Activity.
-     * Replace the placeholder dialog below with an explicit Intent once ready.
+     * Person 4: Pharmacies Near You Activity (Google Maps + Places).
      */
     public static void openPharmacies(Context context) {
-        // Example when Person 4's Activity is ready:
-        // context.startActivity(new Intent(context, PharmaciesActivity.class));
-        showPlaceholderDialog(context, context.getString(R.string.integration_pharmacies_msg));
-    }
-
-    private static void showPlaceholderDialog(Context context, String message) {
-        new MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.integration_placeholder_title)
-                .setMessage(message)
-                .setPositiveButton(R.string.ok, null)
-                .show();
+        Intent intent = new Intent(context, PharmaciesActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        context.startActivity(intent);
     }
 }
