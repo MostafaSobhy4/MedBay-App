@@ -3,12 +3,18 @@ package com.example.medbay.utils;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-
+import android.view.View;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.example.medbay.R;
+import com.example.medbay.activities.AddMedicineActivity;
 import com.example.medbay.activities.DashboardActivity;
 import com.example.medbay.activities.ProfileActivity;
+import com.example.medbay.activities.TotalMedicinesActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.example.medbay.activities.MedicineTimesActivity;
 
 /**
  * Centralized navigation helper for MedBay.
@@ -55,6 +61,17 @@ public final class NavigationHelper {
         });
     }
 
+    /*
+    * a function that makes sure that app data isn't covered by the notifications isle of the phone
+    * */
+    public static void applySystemBarInsets(View rootView) {
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+            return insets;
+        });
+    }
+
     /**
      * Navigates to DashboardActivity without creating duplicate instances.
      */
@@ -78,9 +95,8 @@ public final class NavigationHelper {
      * Replace the placeholder dialog below with an explicit Intent once ready.
      */
     public static void openMedicineTimes(Context context) {
-        // Example when Person 2's Activity is ready:
-        // context.startActivity(new Intent(context, MedicineTimesActivity.class));
-        showPlaceholderDialog(context, context.getString(R.string.integration_medicine_times_msg));
+        Intent intent = new Intent(context, MedicineTimesActivity.class);
+        context.startActivity(intent);
     }
 
     /**
@@ -90,7 +106,8 @@ public final class NavigationHelper {
     public static void openTotalMedicines(Context context) {
         // Example when Person 3's Activity is ready:
         // context.startActivity(new Intent(context, TotalMedicinesActivity.class));
-        showPlaceholderDialog(context, context.getString(R.string.integration_total_medicines_msg));
+        Intent intent = new Intent(context, TotalMedicinesActivity.class);
+        context.startActivity(intent);
     }
 
     /**
@@ -100,7 +117,8 @@ public final class NavigationHelper {
     public static void openAddMedicine(Context context) {
         // Example when Person 3's Activity is ready:
         // context.startActivity(new Intent(context, AddMedicineActivity.class));
-        showPlaceholderDialog(context, context.getString(R.string.integration_add_medicine_msg));
+        Intent intent = new Intent(context, AddMedicineActivity.class);
+        context.startActivity(intent);
     }
 
     /**

@@ -41,7 +41,7 @@ public class ProfileActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_profile);
 
-        applySystemBarInsets();
+        NavigationHelper.applySystemBarInsets(findViewById(R.id.profileRoot));
 
         preferencesManager = new PreferencesManager(this);
 
@@ -57,14 +57,6 @@ public class ProfileActivity extends AppCompatActivity {
         if (bottomNavigation != null) {
             bottomNavigation.setSelectedItemId(R.id.nav_profile);
         }
-    }
-
-    private void applySystemBarInsets() {
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.profileRoot), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
-            return insets;
-        });
     }
 
     private void initViews() {
