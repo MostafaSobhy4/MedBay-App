@@ -56,6 +56,7 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation("androidx.room:room-runtime:2.6.1")
     annotationProcessor("androidx.room:room-compiler:2.6.1")
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
 
     // Google Maps SDK
     implementation("com.google.android.gms:play-services-maps:20.1.0")
