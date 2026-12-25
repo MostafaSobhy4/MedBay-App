@@ -4,12 +4,12 @@ import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import com.example.medbay.database.AppDatabase;
+import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.example.medbay.models.Medicine;
 
 import com.example.medbay.R;
 import com.example.medbay.utils.NavigationHelper;
@@ -41,30 +41,13 @@ public class DashboardActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_dashboard);
 
-        applySystemBarInsets();
+        NavigationHelper.applySystemBarInsets(findViewById(R.id.dashboardRoot));
 
         preferencesManager = new PreferencesManager(this);
 
         initViews();
         setupClickListeners();
         NavigationHelper.setupBottomNavigation(this, bottomNavigation, R.id.nav_home);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        updateWelcomeGreeting();
-        if (bottomNavigation != null) {
-            bottomNavigation.setSelectedItemId(R.id.nav_home);
-        }
-    }
-
-    private void applySystemBarInsets() {
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.dashboardRoot), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
-            return insets;
-        });
     }
 
     private void initViews() {
@@ -151,6 +134,42 @@ public class DashboardActivity extends AppCompatActivity {
         } else {
             tvMonthlyCostValue.setText(formattedCost);
             tvMonthlyCostSubtitle.setText(subtitle != null ? subtitle : "");
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateWelcomeGreeting();
+        loadDashboardStats();
+    }
+
+    private void loadDashboardStats() {
+        AppDatabase db = AppDatabase.getInstance(this);
+
+        // 1. Update Low Stock Card
+        int lowStock = db.medicineDao().getLowStockCount();
+        updateLowStockCount(lowStock);
+
+        // 2. Update Monthly Cost Card
+        int totalMeds = db.medicineDao().getTotalCount();
+        int takenToday = db.medicineDao().getTakenCount();
+        double totalCost = db.medicineDao().getTotalPrice();
+
+        if (totalMeds == 0) {
+            updateMonthlyCost(null, null);
+        } else {
+            String formattedCost = String.format(Locale.getDefault(), "%.2f EGP", totalCost);
+            String subtitle = totalMeds + " medicines • " + takenToday + "/" + totalMeds + " taken today";
+            updateMonthlyCost(formattedCost, subtitle);
+        }
+
+        // 3. Update Next Dose Card (shows the first medicine not yet taken today)
+        Medicine nextDose = db.medicineDao().getNextDose();
+        if (nextDose != null) {
+            updateNextDoseCard(nextDose.name + " (" + nextDose.dosage + ")", nextDose.time);
+        } else {
+            updateNextDoseCard(null, null);
         }
     }
 }
